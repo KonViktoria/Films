@@ -1,5 +1,7 @@
+import *as SC from './footer.styled'
+
 export const Footer=()=>{
-    return <footer>
+    return <SC.Footer>
         Footer
-    </footer>
+    </SC.Footer>
 }

@@ -6,7 +6,6 @@ import {Footer} from '../Footer/Footer'
 export const Layout =()=>{
     return <>
     <Header/>
-
       {/* Здесь будет отображаться текущая страница */}
     <Outlet/>
 

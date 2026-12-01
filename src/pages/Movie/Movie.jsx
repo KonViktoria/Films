@@ -7,23 +7,21 @@ export const Movie = () =>{
 const [name, setName]=useState('')
 const [movies, setMovies]=useState(null)
 const [page, setPage]=useState(1)
-// Ссылка на DOM-элемент input
+
 const ref= useRef()
-// Обработчик отправки формы
+
 const handelSubmit=(event)=>{
     event.preventDefault()
 setPage(1)
-// Запрашиваем фильмы по названию
 getByName(name, 1).then((response)=>{
-// Сохраняем весь объект data,потому что Card использует movies.results
+
 setMovies(response.data)
 })
 }
-// Получаем значение из input
+
 const handelInput=(event)=>{
-// Деструктуризация event.target
 const {value}=event.target
-// Обновляем состояние name
+
 setName(value)
 }
 // Очищаем поле поиска
@@ -44,3 +42,10 @@ setName(value)
 
     </main>
 }
+// Ссылка на DOM-элемент input
+// Обработчик отправки формы
+// Запрашиваем фильмы по названию
+// Сохраняем весь объект data,потому что Card использует movies.results
+// Получаем значение из input
+// Деструктуризация event.target
+// Обновляем состояние name
