@@ -1,22 +1,17 @@
+import { CardItem } from '../CardItem/CardItem'
 import * as SC from './card.stayled'
-import { FaRegStarHalfStroke } from "react-icons/fa6";
-import films from '../../assets/films.png'
-import { NavLink } from 'react-router-dom';
 
 export const Card=({movies})=>{
+ 
     return<SC.MovieList>
-        
+          
     {movies?.results.map(({id,title,poster_path,vote_average,release_date})=>
-            <li key={id}>
-                <NavLink to={`/movie/${id}`}>
-                <img width='400px' height='600px' src={poster_path ? `https://image.tmdb.org/t/p/w400/${poster_path}`: films} alt={title}/>
-                <h2>{title}</h2>
-        
-                <p> <FaRegStarHalfStroke /> {vote_average.toFixed(1)}</p>
-                <p>  {release_date}</p>    {/*конвертировать дату */} 
-                </NavLink>
-            </li>
-            )}
+    <CardItem key={id}
+    id={id}
+    title={title}
+    poster_path={poster_path}
+    vote_average={vote_average}
+    release_date={release_date}/>)}
     </SC.MovieList>
 }
 // ({ movies }) — деструктуризация props.

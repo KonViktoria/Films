@@ -5,5 +5,5 @@ display: flex;
 justify-content: center;
 align-items: center;
 flex-wrap: wrap;
-gap:20px;
+gap:${p=>p.theme.space[3]}px;
 `

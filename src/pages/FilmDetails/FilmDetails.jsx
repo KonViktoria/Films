@@ -4,13 +4,13 @@ import {byId} from '../../services/services'
 import *as SC from './filmDetails.styled'
 import filmDetails from '../../data/filmdetaliles.json'
 import {Outlet} from "react-router-dom"
-
+import { checkFavorite } from "../../utils/checkFavotite"
 
 
 export const FilmDetails =()=>{
 const [movies, setMovies]=useState(null)
 const [isFavorite,setIsFavorite]=useState(false)
-// 
+
 const {id}=useParams()
 
 const toggleFavorite=()=>{
@@ -37,16 +37,7 @@ setMovies(response.data)
 
 },[id])
 useEffect(()=>{
-const storeg=JSON.parse(localStorage.getItem('favorite')) ?? {results:[]}
-const findFavorite=storeg.results.find((movie=>movie.id===Number(id)))
-console.log(findFavorite)
-if(!findFavorite){
-    setIsFavorite(false)
-}
-else{
-    setIsFavorite(true)
-}
-
+checkFavorite(id, setIsFavorite)
 },[id])
 
     return <main><SC.Wrapper>         

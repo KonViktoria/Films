@@ -1,22 +1,34 @@
-import { useState, useRef} from "react"
+import { useState, useRef,useEffect} from "react"
+import { useSearchParams } from "react-router-dom"
 import { getByName } from "../../services/services"
 import {Card} from '../../components/Card/Card'
 import {Form} from '../../components/Form/Form'
+import PaginatedItems from "../../components/Pagination/Pagination"
 
 export const Movie = () =>{
-const [name, setName]=useState('')
 const [movies, setMovies]=useState(null)
-const [page, setPage]=useState(1)
-
+const [searchParams, setSearchParams]=useSearchParams()
 const ref= useRef()
+const page=Number(searchParams.get("pageNumber")?? 1)
+const movieName=searchParams.get("movieName")??""
+const [name, setName]=useState(movieName)
+
+useEffect(()=>{
+if(movieName!==""){
+getByName(movieName,page).then((response)=>{
+setMovies(response.data)
+})
+}
+
+},[movieName, page])
 
 const handelSubmit=(event)=>{
     event.preventDefault()
-setPage(1)
-getByName(name, 1).then((response)=>{
-
-setMovies(response.data)
+setSearchParams({
+    pageNumber:1,
+    movieName:name
 })
+
 }
 
 const handelInput=(event)=>{
@@ -29,6 +41,7 @@ setName(value)
     setName('')
 // Возвращаем фокус в input
     ref.current.focus()
+    setSearchParams({})
  }
     return<main>
 {/* Передаём обработчики и состояния в Form */}
@@ -39,6 +52,13 @@ setName(value)
         ref={ref}
         />
     <Card movies={movies} />
+    
+{movies?.total_pages>1 &&<PaginatedItems
+setPageNumber={setSearchParams}
+totalPages={movies?.total_pages}
+currentPage={page-1} 
+movieName={movieName}
+/>}
 
     </main>
 }

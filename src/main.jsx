@@ -4,7 +4,7 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { ThemeProvider } from 'styled-components'
-
+import {theme} from "./styles/theme.js"
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -12,7 +12,7 @@ createRoot(document.getElementById('root')).render(
 
 {/* ThemeProvider предоставляет тему оформления.
           Пока передаём пустой объект {} */}
-    <ThemeProvider theme={{}}>
+    <ThemeProvider theme={theme}>
       <App />
     </ThemeProvider>
     
