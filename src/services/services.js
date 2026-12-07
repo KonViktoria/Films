@@ -62,6 +62,7 @@ const url = `https://api.themoviedb.org/3/search/movie?${searchParams}`;
 export const getTrailers=async(id)=>{
      const searchParams=new URLSearchParams({
         api_key:KEY_API,   
+        
  }) 
 const url = `https://api.themoviedb.org/3/movie/${id}/videos?${searchParams}`;
   const response=await axios.get(url)

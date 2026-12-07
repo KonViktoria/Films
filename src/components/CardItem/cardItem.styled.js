@@ -31,14 +31,30 @@ left: 20px;
  position: absolute;
  left: 45%;
  bottom: 155px;
+ color: ${p => p.theme.colors.secondary};
  `
  export const MovieFavorite=styled.div`
-background-color: rgba(0, 0, 0, 0.3);
 position: absolute;
-right:10px;
-top:10px;
-width: 24px;
-height: 24px;
-padding: 4px 3px 0 3px;
-border-radius: 50%;
- `
+    right: 12px;
+    top: 12px;
+    z-index: 2;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(18, 17, 16, 0.6);
+    border-radius: 50%;
+
+    font-size: 22px;
+    cursor: pointer;
+    transition: ${p => p.theme.transitions.normal};
+
+    &:hover {
+        background-color: rgba(18, 17, 16, 0.9);
+        box-shadow: ${p => p.theme.shadows.goldGlow};
+    }
+`
