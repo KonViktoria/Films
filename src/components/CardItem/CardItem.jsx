@@ -38,7 +38,7 @@ checkFavorite(id, setIsFavorite)
                 <SC.MovieTitle>{title}</SC.MovieTitle>
         
                 <SC.Movierating rating={vote_average}> <FaRegStarHalfStroke /> {vote_average.toFixed(1)}</SC.Movierating>
-                <SC.MovieDate>{release_date.slice(0, 4)}</SC.MovieDate> 
+                <SC.MovieDate>{release_date?.slice(0, 4)}</SC.MovieDate> 
                 <SC.MovieFavorite>
                <MdOutlineFavorite onClick={toggleFavorite} fill={isFavorite? "gold": "white"}/>
                </SC.MovieFavorite>

@@ -12,18 +12,21 @@ const [topMovies, setTopMovies]=useState(null)
 // const [page,setPage]=useState(1)
 const [searchParams, setSearchParams]=useSearchParams()
 const page= Number(searchParams.get("pageNumber")??1)
+const filter =searchParams.get("filter")??"movie"
 
 
 useEffect(()=>{
   
-getPopular(page).then((response)=>{
+getPopular(page,filter).then((response)=>{
 setTopMovies(response.data);
 })
-},[page])
+},[page, filter])
+//сделать подсвечивания кнопки с самого начала как я загружаю страничу вfilter
 
 useEffect(()=>{
   setSearchParams({
-        pageNumber: page
+        pageNumber: page,
+        filter
     })
 },[])
 

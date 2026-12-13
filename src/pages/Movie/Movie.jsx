@@ -12,15 +12,17 @@ const ref= useRef()
 const page=Number(searchParams.get("pageNumber")?? 1)
 const movieName=searchParams.get("movieName")??""
 const [name, setName]=useState(movieName)
+const filter =searchParams.get("filter")??"movie"
+
+
 
 useEffect(()=>{
 if(movieName!==""){
-getByName(movieName,page).then((response)=>{
+getByName(movieName,page,filter).then((response)=>{
 setMovies(response.data)
 })
 }
-
-},[movieName, page])
+},[movieName, page, filter])
 
 const handelSubmit=(event)=>{
     event.preventDefault()
