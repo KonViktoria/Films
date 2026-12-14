@@ -1,30 +1,31 @@
 import { useEffect, useState } from "react"
-import { NavLink, useParams } from "react-router-dom"
+import { NavLink, useParams,Outlet, useSearchParams } from "react-router-dom"
 import {byId} from '../../services/services'
 import *as SC from './filmDetails.styled'
 import filmDetails from '../../data/filmdetaliles.json'
-import {Outlet} from "react-router-dom"
 import { checkFavorite } from "../../utils/checkFavotite"
 
 
 export const FilmDetails =()=>{
 const [movies, setMovies]=useState(null)
 const [isFavorite,setIsFavorite]=useState(false)
-
+const [searchParams, setSearchParams]=useSearchParams()
+const filter=searchParams.get("filter")??"movie"
 const {id}=useParams()
 
 const toggleFavorite=()=>{
-const storeg=JSON.parse(localStorage.getItem('favorite')) ?? {results:[]}
-const findFavorite=storeg.results.find((movie=>movie.id===movies.id))
+const storeg=JSON.parse(localStorage.getItem(filter)) ?? {results:[]}
+const findFavorite=storeg.results.find((movie=>movie?.id===movies.id))
+
 
 if(findFavorite){
-    const newFavorite=storeg.results.filter(movie=>movie.id!==movies.id)
-    localStorage.setItem("favorite",JSON.stringify({
+    const newFavorite=storeg.results.filter(movie=>movie?.id!==movies.id)
+    localStorage.setItem(filter,JSON.stringify({
 results:[...newFavorite]}))
 setIsFavorite(false)
 return
 }
-localStorage.setItem("favorite",JSON.stringify({
+localStorage.setItem(filter,JSON.stringify({
 results:[...storeg.results, {id:movies.id,title:movies.title, poster_path:movies.poster_path,
 vote_average: movies.vote_average,release_date: movies.release_date}]}))
 setIsFavorite(true)
@@ -37,7 +38,7 @@ setMovies(response.data)
 
 },[id])
 useEffect(()=>{
-checkFavorite(id, setIsFavorite)
+checkFavorite(id, setIsFavorite,filter)
 },[id])
 
     return <main><SC.Wrapper>         

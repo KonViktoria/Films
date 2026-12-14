@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useSearchParams } from 'react-router-dom';
 import { MdOutlineFavorite } from "react-icons/md";
 import { FaRegStarHalfStroke } from "react-icons/fa6";
 import films from '../../assets/films.png'
@@ -8,28 +8,29 @@ import { checkFavorite } from '../../utils/checkFavotite';
 
 export const CardItem=({id,title,poster_path,vote_average,release_date})=>{
  const [isFavorite,setIsFavorite]=useState(false)
+ const [searchParams, setSearchParams]=useSearchParams()
+ const filter=searchParams.get("filter")??"movie"
+
 const toggleFavorite=()=>{
-const storeg=JSON.parse(localStorage.getItem('favorite')) ?? {results:[]}
+const storeg=JSON.parse(localStorage.getItem(filter)) ?? {results:[]}
 const findFavorite=storeg.results.find((movie=>movie.id===id))
 
 if(findFavorite){
     const newFavorite=storeg.results.filter(movie=>movie.id!==id)
-    localStorage.setItem("favorite",JSON.stringify({
+    localStorage.setItem(filter,JSON.stringify({
 results:[...newFavorite]}))
 setIsFavorite(false)
 return
 }
-localStorage.setItem("favorite",JSON.stringify({
+localStorage.setItem(filter,JSON.stringify({
 results:[...storeg.results, {id,title,poster_path,
 vote_average,release_date}]}))
 setIsFavorite(true)
 }
 
-
-
 useEffect(()=>{
 
-checkFavorite(id, setIsFavorite)
+checkFavorite(id,setIsFavorite,filter)
 },[id])
 
     return <SC.MovieListItem >
