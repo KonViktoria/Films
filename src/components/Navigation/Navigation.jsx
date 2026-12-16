@@ -2,14 +2,14 @@
 import { NavLink } from "react-router-dom"
 import navigation from '../../data/navigation.json'
 import *as SC from './navigation.styled'
+import { GiFilmProjector } from "react-icons/gi";
 
 export const Navigation =()=>{
      return <SC.Nav>
-          
+         <span><GiFilmProjector size={30} fill="gold" /> Films </span>
      <SC.NavList>
       {navigation.map(({id,text, href})=>
    <li key ={id}>
-
     <NavLink to={href}>{text}</NavLink>
       </li>
     )}

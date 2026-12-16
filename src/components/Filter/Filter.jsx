@@ -9,7 +9,7 @@ const movieName=searchParams.get("movieName")??""
 const filter=searchParams.get("filter")??"movie"
 
 const handleFilterChange=(event)=>{
-    const {innerText}=event.target
+    const {innerText}=event.currentTarget
 
     
     setSearchParams({

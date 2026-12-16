@@ -36,7 +36,7 @@ byId(id).then((response)=>{
 setMovies(response.data)  
 })
 
-},[id])
+},[id,filter])
 useEffect(()=>{
 checkFavorite(id, setIsFavorite,filter)
 },[id])

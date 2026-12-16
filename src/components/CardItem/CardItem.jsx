@@ -34,7 +34,7 @@ checkFavorite(id,setIsFavorite,filter)
 },[id])
 
     return <SC.MovieListItem >
-                <NavLink to={`/movie/${id}`}>
+                <NavLink to={`/movie/${id}?filter=${filter}`}>
                 <img width='400px' height='600px' src={poster_path ? `https://image.tmdb.org/t/p/w400/${poster_path}`: films} alt={title}/>
                 <SC.MovieTitle>{title}</SC.MovieTitle>
         

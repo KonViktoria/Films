@@ -7,6 +7,7 @@ import PaginatedItems from '../../components/Pagination/Pagination'
 export const Favorite= ()=>{
 const [favorite, setFavorite]=useState(null)
 const [searchParams, setSearchParams]=useSearchParams()
+const filter=searchParams.get("filter")??"movie"
 const page= Number(searchParams.get("pageNumber")??1)
 
 const favoriteToRender = {
@@ -15,10 +16,10 @@ const favoriteToRender = {
 
 
 useEffect(()=>{
-  const storeg=JSON.parse(localStorage.getItem("favorite"))
+  const storeg=JSON.parse(localStorage.getItem(filter))
   setFavorite(storeg)
  
-},[])
+},[filter])
     return <main>
 <Card movies={favoriteToRender}/>
 {favorite?.totalPages&&<PaginatedItems

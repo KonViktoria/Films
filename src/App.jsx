@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Routes, Route} from 'react-router-dom'
 import {Layout} from './components/Layout/Layout'
 import {Home} from './pages/Home/Home'
@@ -8,7 +7,7 @@ import { FilmDetails } from './pages/FilmDetails/FilmDetails'
 import {Cast} from './pages/Cast/Cast'
 import {Review} from './pages/Review/Review'
 import {Trailers} from './pages/Trailers/Trailers'
-
+import {NotFound} from './pages/NotFound/NotFound'
 
 function App() {
 
@@ -27,8 +26,9 @@ function App() {
          <Route path='cast' element={<Cast/>}/>  
          <Route path='review' element={<Review/>}/>  
          <Route path='trailers' element={<Trailers/>}/> 
-         </Route>    
+         </Route>  
          </Route>
+         <Route path='*' element={<NotFound/>}></Route>  
     </Routes>
   )
 }
