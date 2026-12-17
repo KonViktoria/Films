@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router-dom"
+import {  } from "react-router-dom"
 import {getCast} from "../../services/services"
 import ph from '../../assets/ph.png'
 import *as SC from './cast.styled'

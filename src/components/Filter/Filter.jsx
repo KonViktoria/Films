@@ -24,7 +24,7 @@ const handleFilterChange=(event)=>{
 <li key={id}>
     <SC.FilterButton onClick={handleFilterChange} type="button"
     filter={filter} text={text}
-    >{<Icon fill='gold'/>}
+    >{<Icon fill={filter==="tv"?'black':'gold'}/>}
         {text}
 
     </SC.FilterButton>

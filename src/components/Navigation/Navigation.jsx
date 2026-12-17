@@ -2,11 +2,11 @@
 import { NavLink } from "react-router-dom"
 import navigation from '../../data/navigation.json'
 import *as SC from './navigation.styled'
-import { GiFilmProjector } from "react-icons/gi";
+
 
 export const Navigation =()=>{
      return <SC.Nav>
-         <span><GiFilmProjector size={30} fill="gold" /> Films </span>
+         
      <SC.NavList>
       {navigation.map(({id,text, href})=>
    <li key ={id}>
@@ -18,4 +18,8 @@ export const Navigation =()=>{
 }
 {/* Перебираем массив mainNavigation методом map().Для каждого объекта создаём отдельный li. */}
 {/* NavLink создаёт ссылку.to={href} — адрес перехода.
-{text} — текст ссылки. */}
+{text} — текст ссылки. 
+Обновление состояния сердечка при смене категории	🟡
+Запрос деталей сериалов	🔴 Требует доработки
+Пагинация Favorite	🔴 Требует доработки
+Нажатие сердечка без перехода в FilmDetails	🔴 Требует доработки*/}
